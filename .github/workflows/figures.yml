@@ -1,0 +1,25 @@
+name: Aggregate figures
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  figures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          pip install numpy scipy matplotlib
+          python identification.py > checks.txt
+          python audit4.py >> checks.txt
+          python plot_audit.py
+          cp checks.txt figures/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: figures
+          path: figures/
+          retention-days: 7
