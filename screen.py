@@ -31,7 +31,7 @@ def policy(t,y,n,floor,truth=None):
     u,v=t[:n],y[:n]
     pred,_,_,e,_=methods(u,v,t[n:],y[n:],floor)
     veto=witness(u,v,e)
-    base=pred['rolling']
+    base=np.broadcast_to(pred['rolling'],y[n:].shape)
     # Apply either full or attenuated uplift, stopping after first observed overshoot.
     full=pred['noMargin']
     stop=np.r_[True,~np.maximum.accumulate(((full>base)&(full>y[n:]+e))[:-1])]
@@ -64,6 +64,9 @@ for site in (1,2):
     t,_=section(site)
     t=t-t[0]
     for kind in ('exact','noise','drift','step','unseen'):
+        if kind=='unseen':
+            previous=rng
+            rng=np.random.default_rng(20100+site)
         rows=[]
         for tau in (120,360,720,1440):
             true=500*(1-np.exp(-t/tau))
@@ -78,3 +81,4 @@ for site in (1,2):
                 if kind=='step':y[7:]+=20
                 rows.append(policy(t,y,9,5,true))
         print('CONTROL',site,kind,len(rows),np.round(np.mean(rows,axis=0),3))
+        if kind=='unseen':rng=previous
