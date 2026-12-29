@@ -1,0 +1,20 @@
+name: Field benchmark
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: pip install numpy openpyxl
+      - run: python -u test.py | tee report.txt
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aggregate
+          path: report.txt
+          retention-days: 7
