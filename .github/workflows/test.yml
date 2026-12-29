@@ -12,8 +12,7 @@ jobs:
           persist-credentials: false
       - run: pip install numpy openpyxl xlrd pillow scipy
       - run: |
-          python -u phase3.py | tee report.txt
-          python -u negative.py | tee -a report.txt
+          python -u screen.py | tee report.txt
         shell: bash
       - uses: actions/upload-artifact@v4
         with:
