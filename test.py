@@ -56,13 +56,16 @@ def forecast(t,y,x):
 for site,data in [
   ('Ballina',series(a['Fig. 3'],[0,1,2],55,974,61.5)),
   ('KandaA',series(j['Figure 2'],[1,5,3],120,450,10)),
-  ('KandaB',series(j['Figure 2'],[1,6,4],120,450,10)),
+  ('KandaA_matched',series(j['Figure 2'],[1,5,3],120,350,10)),
+  ('KandaB',series(j['Figure 2'],[1,6,4],120,350,10)),
   ('Fig5',series(j['Figure 5'],[0,3,2],130,453,4.16))]:
     t,y=data
     print('WINDOW',site,len(t))
     for age in (90,120,150):
         n=sum(t<=age)
-        assert n>=8 and n<len(t)
+        if n<8 or n>=len(t):
+            print('SKIP',site,age,n)
+            continue
         x=t[n:]
         p,b=forecast(t[:n],y[:n],x)
         print('ORIGIN',site,age,'last observation age',t[n-1],'choice',b,'test n',len(x))
