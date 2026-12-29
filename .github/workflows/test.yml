@@ -11,7 +11,7 @@ jobs:
         with:
           persist-credentials: false
       - run: pip install numpy openpyxl xlrd
-      - run: python -u phase2.py | tee report.txt
+      - run: python -u headers.py | tee report.txt
         shell: bash
       - uses: actions/upload-artifact@v4
         with:
