@@ -7,13 +7,13 @@ def integral(rate,h):
     return np.divide(-np.expm1(-rate*h),rate,out=h.astype(float).copy(),where=rate>0)
 
 def fit(a,b,A,B):
-    # A/B = exp(rate*b) I(rate,a)/I(rate,b), log form for stability
+    # A/B = exp(rate*a) I(rate,a)/I(rate,b), log form for stability
     target=np.log(A/B)
     left=np.zeros_like(a,dtype=float)
     right=np.maximum(1.,target-np.log(a/b)+1.)/np.minimum(a,b)*2
     for _ in range(55):
         mid=(left+right)/2
-        val=mid*b+np.log(integral(mid,a)/integral(mid,b))
+        val=mid*a+np.log(integral(mid,a)/integral(mid,b))
         left,right=np.where(val<target,mid,left),np.where(val<target,right,mid)
     return np.where(A*b<=B*a,0.,left)
 
