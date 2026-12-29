@@ -10,8 +10,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: pip install numpy openpyxl xlrd
-      - run: python -u external.py | tee report.txt
+      - run: pip install numpy openpyxl xlrd pillow scipy
+      - run: python -u finland.py | tee report.txt
         shell: bash
       - uses: actions/upload-artifact@v4
         with:
