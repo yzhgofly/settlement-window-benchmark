@@ -10,7 +10,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: pip install numpy openpyxl
+      - run: pip install numpy openpyxl xlrd
+      - run: python headers.py
       - run: python -u sensitivity.py | tee report.txt
         shell: bash
       - uses: actions/upload-artifact@v4
