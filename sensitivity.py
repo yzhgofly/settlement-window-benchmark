@@ -24,6 +24,15 @@ for site,data in [
         pred['power']=y[-1]*(x/u)**b
         r,q=np.interp([u/4,u/2],t,y)
         print('CHECK',site,age,'gap',time[np.searchsorted(time,x[0])]-time[np.searchsorted(time,x[0])-1] if x[0] not in time else 0)
+        for lag in (0,30,120):
+            for family in ('H','E'):
+                for tau in (30,120,480):
+                    v=(t+lag)/tau
+                    null=v/(1+v) if family=='H' else 1-np.exp(-v)
+                    null=null-null[0]
+                    knots=np.array([u/4,u/2,u])
+                    s0,s1=np.diff(np.interp(knots,t,null))/np.diff(np.log(knots+1))
+                    print('NULL',site,age,lag,family,tau,int(s1>s0))
         for offset in (1,7,30):
             z=np.log(np.array([u/4,u/2,u])+offset)
             m0,m1=np.diff([r,q,y[-1]])/np.diff(z)
