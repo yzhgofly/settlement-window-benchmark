@@ -70,7 +70,7 @@ def stats(out,truth):
     ref=abs(out['rolling']-truth)
     row={}
     for name in ['rolling','log','median','recent','auto','noMargin','half','double','autoStop','direct','margin','directStop','marginStop']:
-        val=out.get(name,out['rolling'])
+        val=np.broadcast_to(out.get(name,out['rolling']),truth.shape)
         err=abs(val-truth)
         row[name]=(err.mean(),sum(err<ref-1e-6),sum(err>ref+1e-6),val[-1]-truth[-1])
     return row
