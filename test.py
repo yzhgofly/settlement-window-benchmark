@@ -3,7 +3,10 @@ import io, subprocess, hashlib, openpyxl
 import numpy as np
 
 def book(url):
-    raw=subprocess.check_output(['curl','-fsSL','--retry','2','--max-time','50',url+'/data'])
+    page=url.replace('https://geocase','https://www.geocase')
+    raw=subprocess.check_output(['curl','-fsSL','--retry','2','--max-time','50',
+                                 '-A','SettlementBenchmark/1.0 (+https://github.com/yzhgofly/settlement-window-benchmark)',
+                                 '-e',page,page+'/data'])
     print('source',url,hashlib.sha256(raw).hexdigest())
     return openpyxl.load_workbook(io.BytesIO(raw),data_only=True,read_only=True)
 
