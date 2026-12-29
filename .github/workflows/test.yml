@@ -12,9 +12,11 @@ jobs:
           persist-credentials: false
       - run: pip install numpy openpyxl xlrd pillow scipy
       - run: |
-          python -u screen.py | tee report.txt
+          python -u identification.py | tee report.txt
+          python -u phase4.py | tee -a report.txt
         shell: bash
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: aggregate
           path: report.txt
