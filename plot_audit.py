@@ -41,7 +41,7 @@ r=[x for x in data if x[0]=='CHECK4']
 for k,l,c,m in [('common40','共同偏移 +40 mm',blue,'o'),('reload','再加载',red,'s'),('clean','无异常',grey,'^')]:
     a=np.array([[int(x[2]),int(x[4])] for x in r if x[1]==k])
     ax.plot(*a.T,label=l,color=c,marker=m,lw=1.5)
-    for x,y in a:ax.annotate(str(y),(x,y),xytext=(0,7),textcoords='offset points',ha='center',fontsize=9,color=c)
+    for x,y in a:ax.annotate(str(y),(x,y),xytext=(0,-13 if x==2 and k=='reload' else 7),textcoords='offset points',ha='center',fontsize=9,color=c)
 ax.set(xlabel='设定的误差上界（mm）',ylabel='唯一位置记录数',xticks=[2,5,10],ylim=(-15,425),xlim=(1.6,10.5))
 ax.grid(axis='y',color=light);ax.legend(frameon=False,fontsize=8,loc='upper right')
 save(f,'tolerance')
