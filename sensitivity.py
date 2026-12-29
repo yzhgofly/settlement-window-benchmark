@@ -3,6 +3,7 @@ import numpy as np
 from test import a,j,series,forecast
 
 for site,data in [
+  ('Fig5_unload',series(j['Figure 5'],[0,3,2],598,2356,7.51)),
   ('Ballina',series(a['Fig. 3'],[0,1,2],55,974,61.5)),
   ('KandaA',series(j['Figure 2'],[1,5,3],120,350,10)),
   ('KandaB',series(j['Figure 2'],[1,6,4],120,350,10)),
