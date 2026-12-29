@@ -26,7 +26,7 @@ def series(sheet,cols,start,end,level):
 def models(t,y,x):
     # eight equally spaced intervals within observed history only
     z=np.interp(np.linspace(0,t[-1],9),t,y)
-    b,c=np.polyfit(z[:-1],z[1:],1)
+    b,c=np.polyfit(z[:-1],z[1:],1) if np.ptp(z[:-1])>1e-8 else (0.,0.)
     out={'hold':y[-1]}
     if 0<b<1 and c/(1-b)>=y[-1]:
         out['Asaoka']=y[-1]+(c/(1-b)-y[-1])*(1-b**(8*(x/t[-1]-1)))

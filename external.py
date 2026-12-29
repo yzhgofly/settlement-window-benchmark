@@ -20,6 +20,7 @@ def score(records,cut,e):
     for t,y in records:
         n=sum(t<=cut)
         if n<6 or n==len(y): continue
+        t=t-t[0]  # original calendar cut retained; anchor at first actual reading
         x=t[n:]
         pred,_=forecast(t[:n],y[:n],x)
         old=pred['rolling']
