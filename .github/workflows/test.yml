@@ -17,6 +17,7 @@ jobs:
       - run: pip install numpy openpyxl xlrd pillow scipy
       - run: |
           python -u stage.py | tee report.txt
+          python -u measured.py | tee -a report.txt
         shell: bash
       - if: always()
         uses: actions/upload-artifact@v4

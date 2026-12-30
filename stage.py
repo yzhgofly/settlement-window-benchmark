@@ -90,5 +90,31 @@ def simulate():
                 if gain==1:assert row[2]<=.020001
                 z.append(row)
             print('SIM',width,gain,(np.array(z)>.020001).sum(0).tolist())
-bench()
-simulate()
+
+def extra():
+    t=np.array([1.,2.,5.25,5.5])
+    y=np.array([1.,1.,1.25,2.])
+    print('WITNESS',[fit(t,y,[0,3],[0,5],[1,1],inc,False) for inc in (False,True)])
+    # New families and seeded intervals, null vs 20%, 50% amplification.
+    rng=np.random.default_rng(64003)
+    for kind in range(3):
+        for gain in [1,1.2,1.5]:
+            z=[]
+            for _ in range(100):
+                a=np.array([0.,1.5]);b=a+.4
+                t=np.array([.25,.5,.75,1.,1.3,1.5,1.75,2.,2.25,2.5,3.])+rng.uniform(-.05,.05,11)
+                loads=rng.uniform(a,b,(5,2))
+                u=np.maximum(0,t[:,None,None]-loads)
+                if kind==0:g=1-.6*np.exp(-6*u)-.4*np.exp(-1.5*u)
+                elif kind==1:g=np.minimum(u,1)
+                else:g=u/(.2+u)
+                y=(g*[1,gain]).sum(2).mean(1)+rng.uniform(-.02,.02,len(t))
+                ss=np.array([fit(t,y,c,d,[1,1],inc,False,sp) for c,d,inc,sp in [(b,b,False,False),(a,b,False,False),(a,b,True,False),(a,b,True,True)]])
+                assert ss[1]<=ss[2]+1e-6 and ss[2]<=ss[0]+1e-6
+                if gain==1:assert ss[2]<=.020001
+                z.append(ss)
+            print('REPLICA',kind,gain,(np.array(z)>.020001).sum(0).tolist())
+if __name__=="__main__":
+    bench()
+    simulate()
+    extra()
