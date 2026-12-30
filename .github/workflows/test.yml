@@ -4,7 +4,11 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -12,7 +16,7 @@ jobs:
           persist-credentials: false
       - run: pip install numpy openpyxl xlrd pillow scipy
       - run: |
-          python -u window.py | tee report.txt
+          python -u evidence.py | tee report.txt
         shell: bash
       - if: always()
         uses: actions/upload-artifact@v4
